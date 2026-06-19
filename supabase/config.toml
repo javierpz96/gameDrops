@@ -1,0 +1,8 @@
+project_id = "fsmjqayjhghwbfgsfmck"
+
+[functions.sync-deal-catalog]
+verify_jwt = false
+
+[functions.sync-official-dollar]
+verify_jwt = false
+

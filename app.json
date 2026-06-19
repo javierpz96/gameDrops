@@ -1,8 +1,9 @@
 {
   "expo": {
-    "name": "login-app",
-    "slug": "login-app",
-    "version": "1.0.0",
+    "name": "gameDrops",
+    "slug": "gamedrops",
+    "scheme": "gamedrops",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -16,9 +17,13 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.gamedrops.app",
+      "permissions": [
+        "INTERNET"
+      ],
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0a0a0a"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
@@ -26,6 +31,15 @@
     "web": {
       "bundler": "metro",
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-localization"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "fa331e01-c198-49c9-a774-cbd0a2378dfc"
+      }
+    },
+    "owner": "javpeniaz"
   }
 }

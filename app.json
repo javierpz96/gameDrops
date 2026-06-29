@@ -35,11 +35,11 @@
     "plugins": [
       "expo-localization"
     ],
+    "owner": "javierpenia",
     "extra": {
       "eas": {
-        "projectId": "fa331e01-c198-49c9-a774-cbd0a2378dfc"
+        "projectId": "5316140e-3d63-43fa-a240-f92fab7b52a4"
       }
-    },
-    "owner": "javpeniaz"
+    }
   }
 }

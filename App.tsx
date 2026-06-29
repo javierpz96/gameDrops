@@ -1,5 +1,6 @@
 import "./global.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { BackHandler } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GameList, HomeScreen } from "./src/screens";
@@ -11,6 +12,20 @@ type AppScreen =
 
 export default function App() {
   const [screen, setScreen] = useState<AppScreen>({ name: "home" });
+
+  useEffect(() => {
+    if (screen.name !== "gameList") return;
+
+    const subscription = BackHandler.addEventListener(
+      "hardwareBackPress",
+      () => {
+        setScreen({ name: "home" });
+        return true;
+      },
+    );
+
+    return () => subscription.remove();
+  }, [screen.name]);
 
   return (
     <SafeAreaProvider>

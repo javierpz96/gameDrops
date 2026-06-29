@@ -1,9 +1,11 @@
 import { ImageSourcePropType, ScrollView, Text, View } from "react-native";
 import { CategoryCard } from "../components/home/CategoryCard";
 import { OfficialDollarCard } from "../components/home/OfficialDollarCard";
+import { SteamStoreBackgroundBanner } from "../components/home/SteamStoreBackgroundBanner";
 import { AppLogo } from "../components/layout/AppLogo";
 import { Screen } from "../components/layout/Screen";
 import { useOfficialDollar } from "../hooks/useOfficialDollar";
+import { useSteamStoreBackground } from "../hooks/useSteamStoreBackground";
 import type { DealFilter } from "../types";
 
 const IMAGE_FEATURED = require("../../assets/images/Destacadas.png");
@@ -75,6 +77,12 @@ export function HomeScreen({ onOpenGameList }: HomeScreenProps) {
     error: dollarError,
     reload: reloadDollarRate,
   } = useOfficialDollar();
+  const {
+    imageUrl: steamBackgroundUrl,
+    loading: steamBackgroundLoading,
+    error: steamBackgroundError,
+    reload: reloadSteamBackground,
+  } = useSteamStoreBackground();
 
   return (
     <Screen>
@@ -91,6 +99,13 @@ export function HomeScreen({ onOpenGameList }: HomeScreenProps) {
         </View>
 
         <View className="mx-6 gap-4 p-4">
+          <SteamStoreBackgroundBanner
+            imageUrl={steamBackgroundUrl}
+            loading={steamBackgroundLoading}
+            error={steamBackgroundError}
+            onRetry={reloadSteamBackground}
+          />
+
           <OfficialDollarCard
             rate={officialDollarRate}
             loading={dollarLoading}
